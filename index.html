@@ -11,12 +11,12 @@
 @font-face{font-family:Anton;src:url(assets/Anton-Regular.ttf);font-display:swap}
 @font-face{font-family:Jakarta;font-weight:600;src:url(assets/PlusJakartaSans-SemiBold.ttf);font-display:swap}
 @font-face{font-family:Jakarta;font-weight:800;src:url(assets/PlusJakartaSans-ExtraBold.ttf);font-display:swap}
-:root{--ink:#0b0f17;--card:#141b27;--cream:#f6efe2;--soft:#b9b8b3;--amber:#ffb547}
+:root{--ink:#0b0f17;--slate:#283845;--cream:#f6efe2;--soft:#b9b8b3;--orange:#ffa649}
 *{box-sizing:border-box;margin:0}
 body{background:var(--ink);color:var(--cream);font:600 17px/1.55 Jakarta,system-ui,sans-serif}
 main,footer{max-width:960px;margin:0 auto;padding:0 22px}
 h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.1;text-transform:uppercase}
-h1{font-size:clamp(58px,17vw,132px);color:var(--amber);margin:22px 0 18px}
+h1{font-size:clamp(58px,17vw,132px);color:var(--orange);margin:22px 0 18px}
 h2{font-size:clamp(34px,8vw,52px);margin-bottom:24px}
 h3{font-size:32px;margin-bottom:10px}
 p{color:var(--soft)}
@@ -26,33 +26,82 @@ header{padding:36px 0 64px}
 .me img{width:60px;height:60px;border-radius:50%}
 .me span{display:block;color:var(--soft);font-weight:600;font-size:15px}
 .lead{max-width:32em;font-size:19px;margin-bottom:26px}
-.btn{display:inline-block;background:var(--amber);color:var(--ink);font-weight:800;text-decoration:none;padding:14px 24px;border-radius:10px}
-.btn.line{background:none;color:var(--cream);box-shadow:inset 0 0 0 2px #3a4353}
+.btn{display:inline-block;background:var(--orange);color:var(--ink);font-weight:800;text-decoration:none;padding:14px 24px;border-radius:10px}
+.btn.line{background:none;color:var(--cream);box-shadow:inset 0 0 0 2px #5d7183}
 .btn:hover{filter:brightness(1.1)}
 a:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 section{padding-bottom:72px}
 .builds{display:grid;gap:26px}
-article{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+article{background:var(--slate);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 article img{width:100%;height:auto;display:block}
 .txt{padding:24px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
 .txt p{margin-bottom:20px}
 .txt .btn{margin-top:auto}
 .txt small{color:var(--soft);font-size:14px;margin-top:16px}
-b{color:var(--amber);font-weight:800}
+b{color:var(--orange);font-weight:800}
 ol{list-style:none;padding:0;display:grid;gap:22px;margin-bottom:32px}
 li{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:14px}
-li i{font:400 48px/1 Anton,Impact,sans-serif;color:var(--amber);text-align:center}
+li i{font:400 48px/1 Anton,Impact,sans-serif;color:var(--orange);text-align:center}
 li strong{display:block;font-weight:800;font-size:19px}
 li span{color:var(--soft)}
-footer{padding-top:24px;padding-bottom:40px;color:var(--soft);font-size:14px;border-top:1px solid #232c3a}
+footer{padding-top:24px;padding-bottom:40px;color:var(--soft);font-size:14px;border-top:1px solid var(--slate)}
 @media(min-width:700px){.builds{grid-template-columns:1fr 1fr}header{padding-top:56px}}
+/* ---------- motion ---------- */
+body{overflow-x:clip}
+header{position:relative}
+.ribbon{position:relative;display:block;width:95%;aspect-ratio:810/420;margin:6px 0 26px;padding:0;border:0;background:none;color:inherit;cursor:pointer;container-type:inline-size;perspective:1100px;-webkit-tap-highlight-color:transparent}
+.ribbon:focus-visible{outline:3px solid var(--cream);outline-offset:6px}
+.strips{position:absolute;inset:0;display:block;transform-style:preserve-3d;transform:rotateY(-12deg) rotateZ(-3deg)}
+.strips span{position:absolute;top:0;bottom:0;left:calc(var(--i)*100cqw/var(--n));width:calc(100cqw/var(--n) + .7px);transform-style:preserve-3d;will-change:transform}
+.strips span::before,.strips span::after{content:"";position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-size:100cqw auto;background-position:calc(var(--i)*-100cqw/var(--n)) calc(var(--y)*-100cqw);opacity:var(--lit,1)}
+.strips span::before{--y:.69;background-image:url(assets/train.jpg)}
+.strips span::after{--y:.63;background-image:url(assets/car.jpg);transform:rotateX(180deg)}
+.state{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;background:rgba(11,15,23,.75);display:grid;place-items:center}
+.state::before{content:"";width:10px;height:11px;border:solid var(--cream);border-width:0 3px}
+.paused .state::before{width:0;height:0;border-color:transparent transparent transparent var(--cream);border-width:6px 0 6px 10px;margin-left:2px}
+h1 .ln{display:inline-block;overflow:hidden;vertical-align:top}
+h1 .ln>span{display:inline-block}
+.curtain{display:none}
+li{position:relative;isolation:isolate;padding:10px 12px;margin:0 -12px}
+li::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--orange);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+li i,li strong,li span{transition:color .25s}
+@media(hover:hover){
+  li:hover::before{transform:scaleX(1);transform-origin:left}
+  li:hover i,li:hover strong,li:hover span{color:var(--ink)}
+}
+.btn{transition:transform .2s,filter .2s}
+.btn:active{transform:scale(.97)}
+@media(min-width:1060px){
+  header{padding-bottom:130px}
+  .ribbon{position:absolute;right:-30px;top:440px;width:540px;margin:0}
+  header .lead{max-width:20em}
+}
+@media(prefers-reduced-motion:no-preference){
+  /* staircase wipe on load: pure CSS, so it always clears */
+  .curtain{display:flex;position:fixed;inset:0;z-index:9;pointer-events:none}
+  .curtain i{flex:1;margin-right:-1px;background:var(--orange);animation:lift .6s cubic-bezier(.76,0,.24,1) calc(var(--c)*70ms) both}
+  h1 .ln>span{animation:rise .8s cubic-bezier(.16,1,.3,1) calc(.35s + var(--l)*.1s) both}
+  /* reveals: hidden only when the script is running */
+  .js .pic{clip-path:polygon(0 100%,0 100%,25% 100%,25% 100%,50% 100%,50% 100%,75% 100%,75% 100%,100% 100%,100% 100%);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+  .js .in .pic{clip-path:polygon(0 100%,0 0,25% 0,25% 0,50% 0,50% 0,75% 0,75% 0,100% 0,100% 100%)}
+  .js .pic img{transform:scale(1.15);transition:transform 1.3s cubic-bezier(.16,1,.3,1)}
+  .js .in .pic img{transform:none}
+  .js h2,.js li{opacity:0;translate:-36px 0;transition:opacity .6s,translate .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--l,0)*90ms)}
+  .js h2.in,.js li.in{opacity:1;translate:0 0}
+  article{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out}
+}
+@keyframes lift{to{transform:translateY(-101%)}}
+@keyframes rise{from{transform:translateY(105%)}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="curtain" aria-hidden="true"><i style="--c:0"></i><i style="--c:1"></i><i style="--c:2"></i><i style="--c:3"></i><i style="--c:4"></i><i style="--c:5"></i></div>
 <main>
 <header>
   <div class="me"><img src="assets/philip.jpg" alt="Philip Denys" width="60" height="60"><div>Philip Denys<span>@philipdenys.ai</span></div></div>
-  <h1>3D worlds, games &amp; apps</h1>
+  <h1><span class="ln" style="--l:0"><span>3D worlds,</span></span> <span class="ln" style="--l:1"><span>games</span></span> <span class="ln" style="--l:2"><span>&amp; apps</span></span></h1>
+  <button class="ribbon" type="button" aria-label="Pause the train and car animation"><span class="strips" aria-hidden="true"></span><span class="state" aria-hidden="true"></span></button>
   <p class="lead">Built with AI and code. I ask, check and approve. The AI writes the code. My followers get the prompts.</p>
   <a class="btn" href="https://www.instagram.com/philipdenys.ai/">Follow on Instagram</a>
 </header>
@@ -61,7 +110,7 @@ footer{padding-top:24px;padding-bottom:40px;color:var(--soft);font-size:14px;bor
   <h2>Builds</h2>
   <div class="builds">
     <article>
-      <img src="assets/train.jpg" alt="Green 1939 steam train arriving at a station at night" width="810" height="1080">
+      <div class="pic"><img src="assets/train.jpg" alt="Green 1939 steam train arriving at a station at night" width="810" height="1080"></div>
       <div class="txt">
         <h3>A station in 1939</h3>
         <p>It started with one message: “make a train in blender”. 16 questions and about 3.5 hours later, there was a Belgian station. Keyword: <b>TRAIN</b></p>
@@ -69,7 +118,7 @@ footer{padding-top:24px;padding-bottom:40px;color:var(--soft);font-size:14px;bor
       </div>
     </article>
     <article>
-      <img src="assets/car.jpg" alt="Front of a blue 3D muscle car with a purple light bar" width="810" height="1080" loading="lazy">
+      <div class="pic"><img src="assets/car.jpg" alt="Front of a blue 3D muscle car with a purple light bar" width="810" height="1080" loading="lazy"></div>
       <div class="txt">
         <h3>A car made of code</h3>
         <p>Six flat pictures and no 3D files. The AI wrote 3,600+ lines of Python that build the whole car. Keyword: <b>GARAGE</b></p>
@@ -91,5 +140,73 @@ footer{padding-top:24px;padding-bottom:40px;color:var(--soft);font-size:14px;bor
 </section>
 </main>
 <footer>© 2026 Philip Denys. This page doesn’t use cookies or tracking.</footer>
+<script>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const ribbon = document.querySelector('.ribbon'), box = ribbon.querySelector('.strips');
+  const N = 30, HOLD = 2.2, TURN = 1.3, SPREAD = 1.9, LEG = HOLD + TURN + SPREAD;
+  box.style.setProperty('--n', N);
+  const strips = Array.from({length: N}, (_, i) => {
+    const s = document.createElement('span');
+    s.style.setProperty('--i', i);
+    return box.appendChild(s);
+  });
+  const push = new Float32Array(N);
+  const ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2;
+  let t = HOLD - .9, last = 0, raf = 0, seen = true, paused = still.matches, mouse = -1;
+
+  // Each strip makes half a turn per leg, one after the other: train, twist, car, twist.
+  function draw() {
+    const leg = Math.floor(t/LEG), local = t - leg*LEG - HOLD, h = box.clientHeight;
+    strips.forEach((s, i) => {
+      const e = ease(Math.min(1, Math.max(0, (local - i/(N - 1)*SPREAD)/TURN)));
+      const near = mouse < 0 ? 0 : Math.max(0, 1 - Math.abs((i + .5)/N - mouse)*5);
+      push[i] += (near*near*70 - push[i])*.12;
+      const a = (leg%2 + e)*180 + push[i], arc = Math.sin(Math.PI*e);
+      s.style.transform = `translate3d(0,${(-arc*h*.16).toFixed(1)}px,${(arc*70).toFixed(1)}px) rotateX(${a.toFixed(2)}deg)`;
+      s.style.setProperty('--lit', (.45 + .55*Math.abs(Math.cos(a*Math.PI/180))).toFixed(2));
+    });
+  }
+  function frame(now) {
+    t += Math.min(.05, (now - last)/1000); last = now;
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+  function sync() {
+    const run = seen && !paused;
+    if (run && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
+    ribbon.classList.toggle('paused', paused);
+    ribbon.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' the train and car animation');
+  }
+  ribbon.addEventListener('click', () => { paused = !paused; sync(); });
+  still.addEventListener('change', () => { paused = still.matches; sync(); });
+  ribbon.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = ribbon.getBoundingClientRect();
+    mouse = (e.clientX - r.left)/r.width;
+  });
+  ribbon.addEventListener('pointerleave', () => { mouse = -1; });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(ribbon);
+  if (still.matches) t = 0;
+  draw(); sync();
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold: .15});
+  document.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--l', i));
+  document.querySelectorAll('article,h2,li').forEach(el => io.observe(el));
+
+  document.querySelectorAll('article').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--ry', ((e.clientX - r.left)/r.width - .5)*9 + 'deg');
+      card.style.setProperty('--rx', (.5 - (e.clientY - r.top)/r.height)*7 + 'deg');
+    });
+    card.addEventListener('pointerleave', () => { card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); });
+  });
+})();
+</script>
 </body>
 </html>
